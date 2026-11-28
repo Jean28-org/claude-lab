@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於我</title>
+  <style>
+    :root {
+      --night-1: #02030f;
+      --night-2: #0a1033;
+      --night-3: #16205a;
+      --star: #f4f6ff;
+      --star-dim: rgba(244, 246, 255, 0.65);
+      --glow: #8fb4ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--star);
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(80, 110, 220, 0.25), transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(120, 80, 200, 0.20), transparent 50%),
+        radial-gradient(ellipse at 50% 120%, var(--night-3), var(--night-2) 45%, var(--night-1) 100%);
+      background-color: var(--night-1);
+    }
+
+    /* 星空 */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--star);
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50%      { opacity: 1;   transform: scale(1.2); }
+    }
+
+    .shooting {
+      position: absolute;
+      width: 120px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--star), transparent);
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-35deg);
+      animation: shoot 7s ease-in infinite;
+    }
+
+    .shooting:nth-child(2) { animation-delay: 3.5s; }
+
+    @keyframes shoot {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
+      3%   { opacity: 1; }
+      12%  { opacity: 0; transform: translate(-420px, 290px) rotate(-35deg); }
+      100% { opacity: 0; transform: translate(-420px, 290px) rotate(-35deg); }
+    }
+
+    /* 卡片 */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 52px 36px 42px;
+      text-align: center;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(30, 42, 100, 0.55), rgba(8, 12, 40, 0.70));
+      border: 1px solid rgba(160, 185, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(90, 120, 255, 0.12);
+      animation: rise 1s ease-out both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: var(--star);
+      background: radial-gradient(circle at 35% 30%, #3a4fa8, #121a4a 70%);
+      box-shadow:
+        0 0 0 2px rgba(244, 246, 255, 0.85),
+        0 0 30px rgba(143, 180, 255, 0.55),
+        0 0 80px rgba(143, 180, 255, 0.25);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    /* 環繞軌道 */
+    .avatar::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(244, 246, 255, 0.25);
+      animation: spin 30s linear infinite;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: 50%;
+      background: var(--star);
+      box-shadow: 0 0 10px var(--glow);
+      transform-origin: 3px 75px;
+      animation: spin 12s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(244,246,255,0.85), 0 0 30px rgba(143,180,255,0.55), 0 0 80px rgba(143,180,255,0.25); }
+      50%      { box-shadow: 0 0 0 2px rgba(244,246,255,0.95), 0 0 40px rgba(143,180,255,0.75), 0 0 110px rgba(143,180,255,0.35); }
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      text-shadow: 0 0 18px rgba(143, 180, 255, 0.6);
+    }
+
+    .subtitle {
+      color: var(--star-dim);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--glow);
+      margin-bottom: 16px;
+    }
+
+    h2::before, h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(143, 180, 255, 0.5), transparent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      list-style: none;
+      margin-bottom: 40px;
+    }
+
+    .tags li {
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--star);
+      background: rgba(244, 246, 255, 0.06);
+      border: 1px solid rgba(244, 246, 255, 0.22);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
+    }
+
+    .tags li:hover {
+      transform: translateY(-3px);
+      background: rgba(244, 246, 255, 0.12);
+      border-color: rgba(244, 246, 255, 0.6);
+      box-shadow: 0 0 20px rgba(143, 180, 255, 0.45);
+    }
+
+    blockquote {
+      position: relative;
+      padding: 22px 26px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      letter-spacing: 0.08em;
+      color: var(--star);
+      background: linear-gradient(135deg, rgba(143, 180, 255, 0.10), rgba(160, 120, 255, 0.08));
+      border: 1px solid rgba(143, 180, 255, 0.2);
+      text-shadow: 0 0 12px rgba(143, 180, 255, 0.4);
+    }
+
+    blockquote::before {
+      content: "✦";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0 10px;
+      font-size: 1.1rem;
+      color: var(--star);
+      background: #10184a;
+      border-radius: 999px;
+      text-shadow: 0 0 10px var(--glow);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 40px 22px 32px; }
+      h1 { font-size: 1.7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky">
+    <span class="shooting" style="top: 12%; left: 85%;"></span>
+    <span class="shooting" style="top: 30%; left: 65%;"></span>
+  </div>
+
+  <main class="card">
+    <div class="avatar">J</div>
+    <h1>Jean Huang</h1>
+    <p class="subtitle">熱愛學習、喜歡嘗試新事物的人</p>
+
+    <h2>我的興趣</h2>
+    <ul class="tags">
+      <li>✈️ 旅行</li>
+      <li>🧘 靈性學習</li>
+      <li>🏃 野跑</li>
+    </ul>
+
+    <blockquote>
+      快樂是我人生的目標
+    </blockquote>
+  </main>
+
+  <script>
+    // 隨機產生閃爍星星
+    const sky = document.getElementById('sky');
+    const count = Math.round((window.innerWidth * window.innerHeight) / 5000);
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      const size = Math.random() < 0.9 ? Math.random() * 1.5 + 0.5 : Math.random() * 2 + 2;
+      s.style.width = s.style.height = size + 'px';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.setProperty('--d', (Math.random() * 4 + 2).toFixed(2) + 's');
+      s.style.setProperty('--delay', (Math.random() * 5).toFixed(2) + 's');
+      if (size > 2) s.style.boxShadow = '0 0 6px rgba(244,246,255,0.8)';
+      sky.appendChild(s);
+    }
+  </script>
+</body>
+</html>
