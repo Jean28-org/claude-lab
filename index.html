@@ -3,288 +3,416 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>關於我</title>
+  <title>Jean Huang — 平面設計 · 品牌視覺</title>
+  <meta name="description" content="Jean Huang 平面設計師作品集：品牌識別、包裝設計、編輯排版。接受品牌與視覺設計委託。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --night-1: #02030f;
       --night-2: #0a1033;
       --night-3: #16205a;
       --star: #f4f6ff;
-      --star-dim: rgba(244, 246, 255, 0.65);
+      --star-dim: rgba(244, 246, 255, 0.68);
+      --star-faint: rgba(244, 246, 255, 0.42);
       --glow: #8fb4ff;
+      --violet: #a98bff;
+      --line: rgba(160, 185, 255, 0.16);
+      --radius: 22px;
+      --max: 1160px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      overflow-x: hidden;
-      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
       color: var(--star);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       background:
-        radial-gradient(ellipse at 20% 15%, rgba(80, 110, 220, 0.25), transparent 55%),
-        radial-gradient(ellipse at 85% 80%, rgba(120, 80, 200, 0.20), transparent 50%),
-        radial-gradient(ellipse at 50% 120%, var(--night-3), var(--night-2) 45%, var(--night-1) 100%);
+        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(80, 110, 220, 0.28), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 35%, rgba(130, 90, 220, 0.18), transparent 60%),
+        linear-gradient(180deg, var(--night-2) 0%, var(--night-1) 55%, #050826 100%);
       background-color: var(--night-1);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* 星空 */
-    .sky {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
+    a { color: inherit; text-decoration: none; }
 
+    /* ---------- 星空背景（延續個人品牌） ---------- */
+    .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
     .star {
-      position: absolute;
-      border-radius: 50%;
-      background: var(--star);
-      animation: twinkle var(--d, 3s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
+      position: absolute; border-radius: 50%; background: var(--star);
+      animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
     }
-
     @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(0.8); }
-      50%      { opacity: 1;   transform: scale(1.2); }
+      0%, 100% { opacity: 0.15; }
+      50%      { opacity: 0.9; }
     }
 
-    .shooting {
-      position: absolute;
-      width: 120px;
-      height: 1.5px;
-      background: linear-gradient(90deg, var(--star), transparent);
-      border-radius: 999px;
-      opacity: 0;
-      transform: rotate(-35deg);
-      animation: shoot 7s ease-in infinite;
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- 導覽列 ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(4, 6, 24, 0.55);
+      border-bottom: 1px solid var(--line);
     }
-
-    .shooting:nth-child(2) { animation-delay: 3.5s; }
-
-    @keyframes shoot {
-      0%   { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
-      3%   { opacity: 1; }
-      12%  { opacity: 0; transform: translate(-420px, 290px) rotate(-35deg); }
-      100% { opacity: 0; transform: translate(-420px, 290px) rotate(-35deg); }
-    }
-
-    /* 卡片 */
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 520px;
-      padding: 52px 36px 42px;
-      text-align: center;
-      border-radius: 28px;
-      background: linear-gradient(160deg, rgba(30, 42, 100, 0.55), rgba(8, 12, 40, 0.70));
-      border: 1px solid rgba(160, 185, 255, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-        0 30px 80px rgba(0, 0, 0, 0.55),
-        0 0 60px rgba(90, 120, 255, 0.12);
-      animation: rise 1s ease-out both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .avatar {
-      position: relative;
-      width: 116px;
-      height: 116px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 46px;
-      font-weight: 300;
-      letter-spacing: 0.02em;
-      color: var(--star);
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.02em; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 0.9rem; font-weight: 500;
       background: radial-gradient(circle at 35% 30%, #3a4fa8, #121a4a 70%);
-      box-shadow:
-        0 0 0 2px rgba(244, 246, 255, 0.85),
-        0 0 30px rgba(143, 180, 255, 0.55),
-        0 0 80px rgba(143, 180, 255, 0.25);
-      animation: pulse 5s ease-in-out infinite;
+      box-shadow: 0 0 0 1.5px rgba(244, 246, 255, 0.8), 0 0 16px rgba(143, 180, 255, 0.45);
     }
+    .nav-links { display: flex; gap: 32px; list-style: none; font-size: 0.9rem; color: var(--star-dim); }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--star); }
 
-    /* 環繞軌道 */
-    .avatar::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      border: 1px dashed rgba(244, 246, 255, 0.25);
-      animation: spin 30s linear infinite;
-    }
-
-    .avatar::after {
-      content: "";
-      position: absolute;
-      top: -17px;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      margin-left: -3px;
-      border-radius: 50%;
-      background: var(--star);
-      box-shadow: 0 0 10px var(--glow);
-      transform-origin: 3px 75px;
-      animation: spin 12s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(244,246,255,0.85), 0 0 30px rgba(143,180,255,0.55), 0 0 80px rgba(143,180,255,0.25); }
-      50%      { box-shadow: 0 0 0 2px rgba(244,246,255,0.95), 0 0 40px rgba(143,180,255,0.75), 0 0 110px rgba(143,180,255,0.35); }
-    }
-
-    h1 {
-      font-size: 2.1rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-      text-shadow: 0 0 18px rgba(143, 180, 255, 0.6);
-    }
-
-    .subtitle {
-      color: var(--star-dim);
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 36px;
-    }
-
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.3em;
-      color: var(--glow);
-      margin-bottom: 16px;
-    }
-
-    h2::before, h2::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(143, 180, 255, 0.5), transparent);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      list-style: none;
-      margin-bottom: 40px;
-    }
-
-    .tags li {
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      color: var(--star);
-      background: rgba(244, 246, 255, 0.06);
-      border: 1px solid rgba(244, 246, 255, 0.22);
+    /* ---------- 按鈕 ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 44px; /* 觸控友善最小高度 */
+      padding: 15px 28px; border-radius: 999px;
+      font-size: 0.95rem; font-weight: 500; letter-spacing: 0.02em;
       transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
     }
-
-    .tags li:hover {
-      transform: translateY(-3px);
-      background: rgba(244, 246, 255, 0.12);
-      border-color: rgba(244, 246, 255, 0.6);
-      box-shadow: 0 0 20px rgba(143, 180, 255, 0.45);
+    .btn svg { width: 16px; height: 16px; transition: transform 0.25s; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-primary {
+      color: #0a1033;
+      background: linear-gradient(135deg, #f4f6ff 0%, #c9d8ff 100%);
+      box-shadow: 0 8px 30px rgba(143, 180, 255, 0.35);
     }
-
-    blockquote {
-      position: relative;
-      padding: 22px 26px;
-      border-radius: 18px;
-      font-size: 1.15rem;
-      line-height: 1.7;
-      letter-spacing: 0.08em;
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(143, 180, 255, 0.55); }
+    .btn-ghost {
       color: var(--star);
-      background: linear-gradient(135deg, rgba(143, 180, 255, 0.10), rgba(160, 120, 255, 0.08));
-      border: 1px solid rgba(143, 180, 255, 0.2);
-      text-shadow: 0 0 12px rgba(143, 180, 255, 0.4);
+      border: 1px solid rgba(244, 246, 255, 0.28);
+      background: rgba(244, 246, 255, 0.04);
     }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(244, 246, 255, 0.6); background: rgba(244, 246, 255, 0.09); }
+    .btn:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
 
-    blockquote::before {
-      content: "✦";
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 0 10px;
-      font-size: 1.1rem;
-      color: var(--star);
-      background: #10184a;
-      border-radius: 999px;
-      text-shadow: 0 0 10px var(--glow);
+    /* ---------- 英雄區塊 ---------- */
+    .hero { padding: 140px 0 120px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 16px; margin-bottom: 32px; border-radius: 999px;
+      font-size: 0.8rem; letter-spacing: 0.08em; color: var(--star-dim);
+      background: rgba(143, 180, 255, 0.08); border: 1px solid var(--line);
     }
-
-    @media (max-width: 480px) {
-      .card { padding: 40px 22px 32px; }
-      h1 { font-size: 1.7rem; }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #7dffb5;
+      box-shadow: 0 0 10px #7dffb5;
     }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+      font-weight: 600; line-height: 1.08; letter-spacing: -0.03em;
+      max-width: 14ch;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, var(--star) 10%, var(--glow) 55%, var(--violet) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .lead {
+      margin-top: 28px; max-width: 560px;
+      font-size: 1.12rem; line-height: 1.8; color: var(--star-dim);
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
 
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 48px;
+      margin-top: 88px; padding-top: 32px; border-top: 1px solid var(--line);
+    }
+    .hero-meta strong { display: block; font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; }
+    .hero-meta span { font-size: 0.85rem; color: var(--star-faint); }
+
+    /* ---------- 區段標題 ---------- */
+    section { scroll-margin-top: 80px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+    .kicker { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.28em; color: var(--glow); text-transform: uppercase; }
+    .section-head h2 { margin-top: 12px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.02em; }
+    .section-head p { max-width: 380px; color: var(--star-dim); font-size: 0.95rem; }
+
+    /* ---------- 作品卡片 ---------- */
+    .work { padding: 40px 0 140px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 32px 30px 30px; border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(30, 42, 100, 0.45), rgba(8, 12, 40, 0.65));
+      border: 1px solid var(--line);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset, 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.35s, box-shadow 0.35s;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(500px circle at 80% -10%, rgba(143, 180, 255, 0.16), transparent 45%);
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(143, 180, 255, 0.4);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 50px rgba(90, 120, 255, 0.15);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: start; margin-bottom: 44px; }
+    .icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(143, 180, 255, 0.18), rgba(169, 139, 255, 0.08));
+      border: 1px solid rgba(143, 180, 255, 0.28);
+    }
+    .icon svg { width: 28px; height: 28px; stroke: var(--star); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .card-num { font-size: 0.8rem; color: var(--star-faint); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+
+    .card .tag { font-size: 0.75rem; letter-spacing: 0.14em; color: var(--glow); text-transform: uppercase; }
+    .card h3 { margin: 10px 0 14px; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card p { color: var(--star-dim); font-size: 0.95rem; line-height: 1.8; flex: 1; }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--star-faint);
+    }
+    .card-foot .arrow {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid rgba(244, 246, 255, 0.2); transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .card-foot .arrow svg { width: 14px; height: 14px; stroke: var(--star); fill: none; stroke-width: 2; }
+    .card:hover .arrow { background: var(--star); border-color: var(--star); transform: rotate(-45deg); }
+    .card:hover .arrow svg { stroke: #0a1033; }
+
+    /* ---------- 聯繫區塊 ---------- */
+    .contact { padding: 0 0 120px; }
+    .contact-box {
+      position: relative; overflow: hidden;
+      padding: 72px 56px; border-radius: 28px; text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(143, 180, 255, 0.22), transparent 60%),
+        linear-gradient(160deg, rgba(30, 42, 100, 0.6), rgba(8, 12, 40, 0.8));
+      border: 1px solid rgba(160, 185, 255, 0.22);
+    }
+    .contact-box h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    .contact-box p { margin: 18px auto 36px; max-width: 480px; color: var(--star-dim); }
+
+    /* ---------- 頁尾 ---------- */
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 40px; }
+    footer small { font-size: 0.85rem; color: var(--star-faint); }
+    .socials { display: flex; gap: 24px; list-style: none; font-size: 0.85rem; color: var(--star-dim); }
+    .socials a:hover { color: var(--star); }
+
+    /* ---------- 淡入動畫 ---------- */
+    .fade { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--fd, 0s); }
+    .fade.in { opacity: 1; transform: none; }
+    .no-js .fade { opacity: 1; transform: none; }
+
+    /* ---------- 響應式 ---------- */
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 20px; }
+    }
+    @media (max-width: 560px) {
+      /* 防止任何元素超出螢幕寬度 */
+      body { overflow-x: hidden; }
+      img, svg, video { max-width: 100%; }
+      h1, h2, h3, p { overflow-wrap: anywhere; }
+
+      .wrap { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 88px 0 80px; }
+
+      /* 大標題：桌面版字級的 75% */
+      .hero h1 { font-size: calc(clamp(2.6rem, 6.4vw, 5.2rem) * 0.75); max-width: 100%; }
+
+      .hero-meta { gap: 28px; margin-top: 64px; }
+      .contact-box { padding: 52px 24px; }
+
+      /* 功能卡片：單欄垂直排列 */
+      .grid { grid-template-columns: 1fr; gap: 20px; }
+      .grid > * { min-width: 0; }
+      .card { padding: 28px 22px 24px; }
+      .card:hover { transform: none; }
+
+      /* 按鈕：觸控友善 */
+      .btn { min-height: 44px; padding: 14px 22px; }
+      .hero-cta .btn { flex: 1 1 auto; }
+      .logo, .socials a { min-height: 44px; display: inline-flex; align-items: center; }
+      .socials { gap: 20px; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fade { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
-  <div class="sky" id="sky">
-    <span class="shooting" style="top: 12%; left: 85%;"></span>
-    <span class="shooting" style="top: 30%; left: 65%;"></span>
-  </div>
+<body class="no-js">
+  <div class="sky" id="sky" aria-hidden="true"></div>
 
-  <main class="card">
-    <div class="avatar">J</div>
-    <h1>Jean Huang</h1>
-    <p class="subtitle">熱愛學習、喜歡嘗試新事物的人</p>
+  <header class="nav">
+    <div class="wrap">
+      <a href="#top" class="logo"><span class="logo-mark">J</span>Jean Huang</a>
+      <ul class="nav-links">
+        <li><a href="#work">作品</a></li>
+        <li><a href="#contact">合作</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <h2>我的興趣</h2>
-    <ul class="tags">
-      <li>✈️ 旅行</li>
-      <li>🧘 靈性學習</li>
-      <li>🏃 野跑</li>
-    </ul>
+  <main id="top">
+    <!-- 英雄區塊 -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow fade"><span class="dot"></span>目前開放 2027 年 Q1 接案</span>
+        <h1 class="fade" style="--fd: .1s">讓品牌被看見，<br><span class="accent">也被記住。</span></h1>
+        <p class="lead fade" style="--fd: .2s">
+          我是 Jean，一位專注於品牌識別、包裝與編輯設計的平面設計師。
+          從策略出發，用清晰的視覺語言，替你的品牌說出它真正想說的故事。
+        </p>
+        <div class="hero-cta fade" style="--fd: .3s">
+          <a href="#contact" class="btn btn-primary">
+            與我聯繫
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#work" class="btn btn-ghost">觀看作品</a>
+        </div>
 
-    <blockquote>
-      快樂是我人生的目標
-    </blockquote>
+        <div class="hero-meta fade" style="--fd: .45s">
+          <div><strong>6+</strong><span>年設計經驗</span></div>
+          <div><strong>80+</strong><span>完成品牌專案</span></div>
+          <div><strong>100%</strong><span>準時交付</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精選作品 -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head fade">
+          <div>
+            <span class="kicker">Selected Work</span>
+            <h2>精選作品</h2>
+          </div>
+          <p>每一個專案都從理解開始——理解品牌、理解受眾，再找到最恰當的視覺表達。</p>
+        </div>
+
+        <div class="grid">
+          <article class="card fade" style="--fd: 0s">
+            <div class="card-top">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3.5"/></svg>
+              </div>
+              <span class="card-num">01</span>
+            </div>
+            <span class="tag">Brand Identity</span>
+            <h3>晨光咖啡 品牌識別</h3>
+            <p>以「日出第一道光」為核心意象，將圓形與放射線條轉化為標誌系統。暖金色搭配深藍，傳遞手沖咖啡的溫度與專注，延伸至杯套、菜單與店面招牌。</p>
+            <div class="card-foot">
+              <span>Logo · 色彩系統 · 應用規範</span>
+              <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </article>
+
+          <article class="card fade" style="--fd: .12s">
+            <div class="card-top">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+              </div>
+              <span class="card-num">02</span>
+            </div>
+            <span class="tag">Packaging</span>
+            <h3>山嵐茶事 包裝設計</h3>
+            <p>從台灣高山雲霧取材，以層疊的漸層山形與留白構成東方意境。選用再生紙材與單色印刷，在減法中保留質感，讓茶的清香透過視覺先被感受。</p>
+            <div class="card-foot">
+              <span>禮盒 · 標籤 · 材質選配</span>
+              <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </article>
+
+          <article class="card fade" style="--fd: .24s">
+            <div class="card-top">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z"/><path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z"/></svg>
+              </div>
+              <span class="card-num">03</span>
+            </div>
+            <span class="tag">Editorial</span>
+            <h3>《漫遊誌》編輯排版</h3>
+            <p>為旅行季刊建立彈性網格系統，讓大幅攝影與長篇文字自在呼吸。標題字級對比強烈、內文節奏舒緩，引導讀者像旅行一樣，在頁面之間慢慢漫步。</p>
+            <div class="card-foot">
+              <span>網格系統 · 字體規劃 · 封面</span>
+              <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 聯繫 -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box fade">
+          <span class="kicker">Let's Work Together</span>
+          <h2 style="margin-top: 14px;">有一個想法？<br>我們一起把它做出來。</h2>
+          <p>告訴我你的品牌、時程與預算，我會在 2 個工作天內回覆初步提案方向。</p>
+          <a href="mailto:hello@example.com" class="btn btn-primary">
+            與我聯繫
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="wrap">
+      <small>© <span id="year">2026</span> Jean Huang Design. All rights reserved.</small>
+      <ul class="socials">
+        <li><a href="#">Behance</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
   <script>
-    // 隨機產生閃爍星星
+    document.body.classList.remove('no-js');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 星空
     const sky = document.getElementById('sky');
-    const count = Math.round((window.innerWidth * window.innerHeight) / 5000);
+    const count = Math.round((innerWidth * innerHeight) / 7000);
     for (let i = 0; i < count; i++) {
       const s = document.createElement('span');
       s.className = 'star';
-      const size = Math.random() < 0.9 ? Math.random() * 1.5 + 0.5 : Math.random() * 2 + 2;
+      const size = Math.random() < 0.92 ? Math.random() * 1.3 + 0.4 : Math.random() * 1.5 + 1.8;
       s.style.width = s.style.height = size + 'px';
       s.style.top = Math.random() * 100 + '%';
       s.style.left = Math.random() * 100 + '%';
-      s.style.setProperty('--d', (Math.random() * 4 + 2).toFixed(2) + 's');
+      s.style.setProperty('--d', (Math.random() * 4 + 3).toFixed(2) + 's');
       s.style.setProperty('--delay', (Math.random() * 5).toFixed(2) + 's');
-      if (size > 2) s.style.boxShadow = '0 0 6px rgba(244,246,255,0.8)';
+      if (size > 1.8) s.style.boxShadow = '0 0 6px rgba(244,246,255,0.8)';
       sky.appendChild(s);
     }
+
+    // 捲動淡入
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade').forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
